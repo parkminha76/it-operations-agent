@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "max_tool_calls": 16,
+  "max_research_rounds": 4,
+  "runbooks": {
+    "recent_changes": {
+      "name": "최근 커밋 조사",
+      "example": "최근 커밋에서 뭐가 바뀌었어?",
+      "steps": [
+        "context",
+        "commits",
+        "commit_details",
+        "verify",
+        "answer"
+      ],
+      "research_actions": [],
+      "required_actions": [
+        "context",
+        "commits",
+        "commit"
+      ],
+      "output": "조회 브랜치와 커밋 SHA, 변경 파일·실제 diff의 요약, 영향과 불확실성"
+    },
+    "code_inquiry": {
+      "name": "코드·프로젝트 구조 조사",
+      "example": "로그인 관련 코드를 찾아서 동작을 설명해줘.",
+      "steps": [
+        "context",
+        "files",
+        "research",
+        "verify",
+        "answer"
+      ],
+      "research_actions": [
+        "files",
+        "search",
+        "read"
+      ],
+      "required_actions": [
+        "context",
+        "files",
+        "read"
+      ],
+      "output": "실제로 읽은 파일 경로·행, 코드 동작과 구조, 확인하지 못한 범위"
+    },
+    "compare_repositories": {
+      "name": "로컬·GitHub 비교",
+      "example": "로컬과 GitHub의 같은 파일을 비교해줘.",
+      "required_sources": [
+        "local",
+        "github"
+      ],
+      "steps": [
+        "context",
+        "commits",
+        "files",
+        "research",
+        "verify",
+        "answer"
+      ],
+      "research_actions": [
+        "files",
+        "search",
+        "read"
+      ],
+      "required_actions": [
+        "context",
+        "commits",
+        "files",
+        "read"
+      ],
+      "output": "각 대상 브랜치·커밋, 양쪽에서 읽은 같은 경로의 코드 차이, 로컬 작업 파일과 원격 커밋의 구분"
+    },
+    "issues": {
+      "name": "최근 이슈 조사",
+      "example": "GitHub의 최근 이슈를 요약해줘.",
+      "required_sources": [
+        "github"
+      ],
+      "steps": [
+        "context",
+        "issues",
+        "verify",
+        "answer"
+      ],
+      "research_actions": [],
+      "required_actions": [
+        "context",
+        "issues"
+      ],
+      "output": "조회 범위, 이슈 번호·상태·링크와 요약. 상세 댓글은 미조회라고 표시"
+    },
+    "pulls": {
+      "name": "최근 PR 조사",
+      "example": "GitHub의 최근 PR을 요약해줘.",
+      "required_sources": [
+        "github"
+      ],
+      "steps": [
+        "context",
+        "pulls",
+        "verify",
+        "answer"
+      ],
+      "research_actions": [],
+      "required_actions": [
+        "context",
+        "pulls"
+      ],
+      "output": "조회 범위, PR 번호·상태·링크와 요약. 상세 diff·댓글은 미조회라고 표시"
+    },
+    "working_tree": {
+      "name": "미커밋 변경 조사",
+      "example": "아직 커밋하지 않은 변경을 알려줘.",
+      "required_sources": [
+        "local"
+      ],
+      "steps": [
+        "context",
+        "status",
+        "verify",
+        "answer"
+      ],
+      "research_actions": [],
+      "required_actions": [
+        "context",
+        "status"
+      ],
+      "output": "현재 브랜치, staged·unstaged 변경, 새 파일 목록과 내용 미조회 범위"
+    },
+    "branches": {
+      "name": "브랜치 조사",
+      "example": "저장소의 브랜치 목록을 알려줘.",
+      "steps": [
+        "context",
+        "branches",
+        "verify",
+        "answer"
+      ],
+      "research_actions": [],
+      "required_actions": [
+        "context",
+        "branches"
+      ],
+      "output": "조회한 브랜치와 현재 브랜치. default_branch가 실제 근거에 있을 때만 기본 브랜치를 설명하고 없으면 미확인이라고 명시. 실제 반환 개수와 조회 범위만 설명."
+    },
+    "pr_review": {
+      "name": "PR 변경 검토",
+      "example": "PR #42의 변경과 위험 요소를 검토해줘.",
+      "required_sources": [
+        "github"
+      ],
+      "steps": [
+        "context",
+        "pr_details",
+        "pr_files",
+        "pr_discussion",
+        "files",
+        "pr_code",
+        "verify",
+        "answer"
+      ],
+      "research_actions": [],
+      "required_actions": [
+        "context",
+        "pr_details",
+        "pr_files",
+        "pr_discussion",
+        "files",
+        "read",
+        "pr_snapshot"
+      ],
+      "output": "PR base/head SHA와 목적, diff·관련 코드·테스트 및 리뷰 의견을 근거로 위험 요소와 추가 확인을 제시. 기존 리뷰의 구버전 여부와 제외 경로·누락 patch·미실행 테스트를 명시. 머지 승인이나 문제없음 확정 금지."
+    },
+    "ci_failure": {
+      "name": "CI 실패 분석",
+      "example": "최근 실패한 CI의 원인을 분석해줘.",
+      "required_sources": [
+        "github"
+      ],
+      "steps": [
+        "context",
+        "ci_run",
+        "ci_jobs",
+        "ci_logs",
+        "ci_code",
+        "verify",
+        "answer"
+      ],
+      "research_actions": [],
+      "required_actions": [
+        "context",
+        "ci_run",
+        "ci_jobs",
+        "ci_logs",
+        "commit",
+        "read",
+        "ci_snapshot"
+      ],
+      "output": "실행 ID·시도·head SHA, 실패 작업·단계·로그 근거, 해당 커밋과 워크플로 코드, 원인 가설·대안 가설·다음 검증 방법. 인과관계 확정·실제 재실행 주장 금지. 조사하지 않은 작업·잘린 로그 범위 명시."
+    },
+    "incident_trace": {
+      "name": "장애 변경 추적",
+      "example": "첨부 로그로 2026-12-15T10:00:00+09:00 장애 이전 최근 5개 변경의 원인 후보를 추적해줘.",
+      "steps": ["context", "error_evidence", "incident_history", "files", "change_code", "verify", "answer"],
+      "research_actions": [],
+      "required_actions": ["context", "error_evidence", "commits", "commit", "files", "read"],
+      "output": "장애 시각 또는 배포 커밋 기준, 로그·스택과 연결되는 변경 후보 SHA·diff·파일·행, 연결 근거와 반증 방법. 시각 근접·스택 경로 일치만으로 원인 확정 금지. 조회한 최근 최대 5건과 실제 배포 이력 미확인 범위를 명시."
+    },
+    "change_impact": {
+      "name": "변경 영향 분석",
+      "example": "src/auth.py의 authenticate 변경이 영향을 줄 호출부와 테스트를 조사해줘.",
+      "steps": ["context", "change_target", "files", "change_code", "change_references", "change_tests", "verify", "answer"],
+      "research_actions": [],
+      "required_actions": ["context", "files", "read", "references"],
+      "output": "대상 파일·심볼·PR 또는 SHA, 실제 본문에서 찾은 참조 경로·행, 잠재 영향 후보와 관련 테스트, 미확인 호출 경로. 정적 텍스트 후보를 실제 호출 그래프나 영향 확정으로 표현하지 않음."
+    },
+    "test_gaps": {
+      "name": "테스트 누락 조사",
+      "example": "최근 커밋의 변경 동작 중 테스트가 빠진 후보를 조사해줘.",
+      "steps": ["context", "change_target", "files", "change_code", "change_references", "change_tests", "verify", "answer"],
+      "research_actions": [],
+      "required_actions": ["context", "change_diff", "files", "read", "references"],
+      "output": "변경 diff와 동작, 실제 읽은 관련 테스트·assertion, 누락 가능 시나리오와 제안 테스트. 검색 실패를 테스트 부재로 단정하거나 커버리지 수치·테스트 통과·실행 결과를 만들지 않음."
+    },
+    "github_issue_create": {
+      "name":"이슈 생성 처리안", "example":"로그인 오류 이슈를 제목과 본문 초안으로 만들어줘.",
+      "required_sources":["github"], "steps":["write_context","write_prepare","answer"],
+      "research_actions":[], "required_actions":["write_context"], "output":"이슈 제목·본문·라벨·담당자 처리안. 실제 생성은 UI 승인 뒤 수행."
+    },
+    "github_issue_update": {
+      "name":"이슈 라벨·담당자 처리안", "example":"이슈 #142에 bug 라벨과 담당자 octocat을 추가해줘.",
+      "required_sources":["github"], "steps":["write_context","write_prepare","answer"],
+      "research_actions":[], "required_actions":["write_context"], "output":"이슈 번호와 추가할 라벨·담당자. 승인 전 실제 반영 금지. 기존 값 삭제 금지."
+    },
+    "github_pr_comment": {
+      "name":"PR 리뷰 의견 처리안", "example":"PR #42에 앞서 검토한 내용을 리뷰 의견으로 등록할 처리안을 만들어줘.",
+      "required_sources":["github"], "steps":["write_context","write_prepare","answer"],
+      "research_actions":[], "required_actions":["write_context"], "output":"PR head SHA에 고정한 COMMENT 리뷰 본문 처리안. 승인·변경 요청·머지는 수행하지 않음."
+    },
+    "github_ci_rerun": {
+      "name":"CI 재실행 처리안", "example":"CI 실행 ID 123의 실패 작업만 재실행할 처리안을 만들어줘.",
+      "required_sources":["github"], "steps":["write_context","write_prepare","answer"],
+      "research_actions":[], "required_actions":["write_context"], "output":"실행 ID·시도·SHA와 실패 작업/전체 재실행 범위. 승인 뒤 요청하고 새 시도 확인. 성공 보장 금지."
+    },
+    "error_investigation": {
+      "name": "오류 원인 조사",
+      "example": "첨부한 오류 로그를 보고 관련 코드와 최근 변경을 조사해줘.",
+      "steps": [
+        "context",
+        "error_evidence",
+        "error_changes",
+        "files",
+        "research",
+        "verify",
+        "answer"
+      ],
+      "research_actions": [
+        "files",
+        "search",
+        "read"
+      ],
+      "required_actions": [
+        "context",
+        "error_evidence",
+        "files",
+        "read"
+      ],
+      "output": "제공된 오류·스택·관련 코드·가능한 최근 변경을 연결해 원인 가설과 근거·반증 가능성·추가 확인을 제시. 실제 재현·테스트를 실행한 것처럼 말하지 말고 원인 확정 금지."
+    }
+  }
+}
